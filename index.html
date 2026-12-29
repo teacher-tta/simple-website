@@ -1,140 +1,276 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interesting Website</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Girl vs Crazy Teacher</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: "Comic Sans MS", sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg,#ffe0f0,#d9edff);
+  color: #444;
+}
+.container {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #aaa;
+}
+h1 { color: #ed79ae; }
+.characters {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 30px 0;
+}
+.person { font-size: 85px; }
+.name { font-weight: bold; }
+.emotion {
+  font-size: 22px;
+  font-weight: bold;
+  background: #fff0a8;
+  border-radius: 15px;
+  padding: 12px;
+  margin-top: 12px;
+}
+.speech {
+  background: #fff0a8;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 15px 0;
+  min-height: 55px;
+  font-size: 21px;
+}
+input {
+  width: 85%;
+  padding: 14px;
+  border: 2px solid #ffaad0;
+  border-radius: 15px;
+  font-size: 16px;
+}
+button {
+  background: #ff83b5;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  margin: 10px;
+  border-radius: 15px;
+  font-size: 17px;
+  cursor: pointer;
+}
+#fire {
+  display: none;
+  font-size: 65px;
+  animation: flames .25s infinite alternate;
+}
+#history {
+  text-align: left;
+  background: #f8f8ff;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 20px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+#meter {
+  width: 100%;
+  height: 18px;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#bar {
+  height: 100%;
+  width: 51.67%;
+  background: #ff83b5;
+  transition: width .3s;
+}
+@keyframes flames {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(1.2) rotate(5deg); }
+}
+@keyframes shake {
+  0% { transform: translate(3px,0); }
+  25% { transform: translate(-3px,2px); }
+  50% { transform: translate(3px,-2px); }
+  75% { transform: translate(-3px,1px); }
+  100% { transform: translate(0,0); }
+}
+.burning {
+  background: #35100a;
+  color: white;
+  animation: shake .15s infinite;
+}
+.burning .container {
+  background: #521b12;
+  color: white;
+  box-shadow: 0 0 35px orangered;
+}
+.burning h1 { color: orange; }
+.burning .emotion { background: #ff2929; color: white; }
+.burning .speech { background: #76251b; color: white; }
+</style>
 </head>
+
 <body>
+<div class="container">
 
-  <!-- Header -->
-  <header>
-    <div class="container">
-      <h1>My Simple Website</h1>
-      <nav>
-        <a href="#">Home</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button id="darkModeToggle">☀️ Light Mode</button>
-    </div>
-  </header>
+<h1>🎀 Little Girl & Crazy Teacher 🔥</h1>
+<p>Ask the teacher anything!</p>
 
-  <!-- Hero Section -->
-  <section id="hero">
-    <div class="container">
-      <h2>Welcome to My Site!</h2>
-      <p>Exploring the world of simple design and minimalism.</p>
-      <button onclick="toggleAnimation()">Get Started</button>
-    </div>
-  </section>
+<div class="characters">
+  <div>
+    <div class="person">👧🏻</div>
+    <div class="name">Little Girl</div>
+  </div>
+  <div>
+    <div class="person" id="teacher">👩‍🏫</div>
+    <div class="name">Teacher</div>
+    <div class="emotion" id="emotion">Emotion: +1</div>
+  </div>
+</div>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="container">
-      <h2>About Me</h2>
-      <p>I'm a passionate developer who loves creating simple, clean websites. This is my personal portfolio.</p>
-    </div>
-  </section>
+<div id="meter"><div id="bar"></div></div>
 
-  <!-- Contact Form -->
-  <section id="contact">
-    <div class="container">
-      <h2>Contact Me</h2>
-      <form action="#" method="post">
-        <label for="name">Name:</label><br />
-        <input type="text" id="name" name="name" required /><br />
+<div id="status">😊 Teacher is happy!</div>
+<div id="fire">🔥🔥🔥🔥🔥</div>
 
-        <label for="email">Email:</label><br />
-        <input type="email" id="email" name="email" required /><br />
+<div class="speech" id="girlSpeech">
+Hello teacher! Can I ask you something?
+</div>
 
-        <label for="message">Message:</label><br />
-        <textarea id="message" name="message" rows="5" required></textarea><br />
+<div class="speech" id="teacherSpeech">YES!</div>
 
-        <button type="submit">Send Message</button>
-      </form>
-    </div>
-  </section>
+<input id="question" placeholder="Little girl: Ask a question...">
+<br>
 
-  <!-- Random Events Section -->
-  <section id="events">
-    <div class="container">
-      <h2>Random Events</h2>
-      <div id="eventList"></div>
-      <button onclick="toggleEvents()">View More</button>
-    </div>
-  </section>
+<button onclick="ask()">Ask Teacher 💬</button>
+<button onclick="resetGame()">Restart 🔄</button>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2023 My Simple Website. All rights reserved.</p>
-    </div>
-  </footer>
+<div id="history">
+<b>📖 Conversation History</b>
+</div>
 
-  <script>
-    // Dark mode toggle
-    const darkModeToggle = document.getElementById('darkModeToggle');
-    let isDarkMode = false;
+</div>
 
-    darkModeToggle.addEventListener('click', () => {
-      isDarkMode = !isDarkMode;
-      document.body.classList.toggle('dark-mode');
-      localStorage.setItem('darkMode', isDarkMode);
-    });
+<script>
+let emotion = 1;
+let burning = false;
+let crazy = false;
 
-    // Animated button on click
-    function toggleAnimation() {
-      const btn = document.querySelector("button");
-      btn.style.animation = "pulse 1s ease-in-out";
-      setTimeout(() => {
-        btn.style.animation = "";
-      }, 1000);
-    }
+function ask() {
+  const input = document.getElementById("question");
+  const question = input.value.trim();
 
-    // Toggle events visibility
-    function toggleEvents() {
-      const eventList = document.getElementById('eventList');
-      if (eventList.style.display === 'none') {
-        eventList.style.display = 'block';
-      } else {
-        eventList.style.display = 'none';
-      }
-    }
+  if (!question || emotion >= 30) return;
 
-    // Generate fake events
-    function generateEvents() {
-      const events = [
-        { title: "Tech Summit 2023", date: "April 5th, 2023", location: "San Francisco, CA", description: "Join industry leaders for cutting-edge discussions on AI and cloud computing." },
-        { title: "Art Exhibition 2023", date: "May 10th, 2023", location: "New York City, NY", description: "Discover emerging art trends and meet local artists in our gallery." },
-        { title: "Startup Pitch Night", date: "June 15th, 2023", location: "Chicago, IL", description: "A chance to pitch your startup idea to a panel of investors." },
-        { title: "Music Festival 2023", date: "July 20th, 2023", location: "Los Angeles, CA", description: "Experience live performances and networking with music professionals." }
-      ];
+  document.getElementById("girlSpeech").innerText =
+    "👧🏻 Little Girl: " + question;
 
-      const eventList = document.getElementById('eventList');
-      eventList.innerHTML = '';
-      events.forEach((event, index) => {
-        const div = document.createElement('div');
-        div.className = 'event-card';
-        div.innerHTML = `
-          <h3>${event.title}</h3>
-          <p><strong>Date:</strong> ${event.date}</p>
-          <p><strong>Location:</strong> ${event.location}</p>
-          <p>${event.description}</p>
-          <button onclick="viewEvent(${index})">View Details</button>
-        `;
-        eventList.appendChild(div);
-      });
-    }
+  const answer = Math.random() < 0.5 ? "NO!" : "YES!";
 
-    // View event details (modal or another section)
-    function viewEvent(index) {
-      alert("You clicked on event " + (index + 1));
-    }
+  if (answer === "YES!") {
+    emotion++;
+  } else {
+    emotion--;
+    burning = true;
+  }
 
-    // Initialize events
-    generateEvents();
-  </script>
+  if (emotion <= -10) crazy = true;
+
+  if (emotion >= 30) {
+    emotion = 30;
+    burning = false;
+    crazy = false;
+  }
+
+  updateWebsite(answer, question);
+  input.value = "";
+}
+
+function updateWebsite(answer, question) {
+  document.getElementById("emotion").innerText =
+    "Emotion: " + (emotion > 0 ? "+" : "") + emotion;
+
+  document.getElementById("teacher").innerText =
+    crazy ? "🤪" : burning ? "😡" : "👩‍🏫";
+
+  document.body.classList.toggle("burning", burning);
+
+  document.getElementById("fire").style.display =
+    burning ? "block" : "none";
+
+  if (crazy) {
+    document.getElementById("status").innerText =
+      "🤪 CRAZY MODE ACTIVATED!";
+    document.getElementById("teacherSpeech").innerText =
+      "NOOOOO! I'M CRAZY!!! 🔥";
+  } else if (burning) {
+    document.getElementById("status").innerText =
+      "😡 ANGRY TEACHER! WEBSITE BURNING!";
+    document.getElementById("teacherSpeech").innerText =
+      "👩‍🏫 NOOOOO! 🔥";
+  } else if (emotion >= 30) {
+    document.getElementById("status").innerText =
+      "😌 TEACHER IS CALM AGAIN!";
+    document.getElementById("teacherSpeech").innerText =
+      "YES! THE FIRE IS GONE!";
+    document.getElementById("girlSpeech").innerText =
+      "👧🏻 Hooray! We saved the website!";
+  } else {
+    document.getElementById("status").innerText =
+      "😊 Teacher is happy!";
+    document.getElementById("teacherSpeech").innerText =
+      "👩‍🏫 " + answer;
+  }
+
+  document.getElementById("bar").style.width =
+    Math.max(0, Math.min(100, (emotion + 30) / 60 * 100)) + "%";
+
+  document.getElementById("history").innerHTML +=
+    "<p>👧🏻 " + escapeHTML(question) +
+    "<br>👩‍🏫 " + answer +
+    "<br>Emotion: " + emotion +
+    (burning ? "<br>🔥 Website is burning!" : "") +
+    "</p>";
+}
+
+function resetGame() {
+  emotion = 1;
+  burning = false;
+  crazy = false;
+
+  document.body.classList.remove("burning");
+
+  document.getElementById("teacher").innerText = "👩‍🏫";
+  document.getElementById("emotion").innerText = "Emotion: +1";
+  document.getElementById("fire").style.display = "none";
+  document.getElementById("status").innerText = "😊 Teacher is happy!";
+  document.getElementById("girlSpeech").innerText =
+    "Hello teacher! Can I ask you something?";
+  document.getElementById("teacherSpeech").innerText = "YES!";
+  document.getElementById("bar").style.width = "51.67%";
+  document.getElementById("history").innerHTML =
+    "<b>📖 Conversation History</b>";
+  document.getElementById("question").value = "";
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+document.getElementById("question").addEventListener("keydown", e => {
+  if (e.key === "Enter") ask();
+});
+</script>
 </body>
 </html>
